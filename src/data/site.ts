@@ -87,6 +87,7 @@ export const jobs: Job[] = [
       'Co-founded the company in 2020 and became CTO in May 2024. Full time from Jun 2024 to Mar 2025, part time otherwise.',
       'Own technical delivery and client negotiation, and lead a 10-person team on incident response and digital forensics (ransomware, APT, breach, and insider cases) for financial, academic, national-transportation, and leading technology clients, following ISO/IEC 27037 and 17025.',
       'Present forensic reports directly to listed companies and senior government officials.',
+      'Security-tested medical devices over BLE from the system side, covering advertising packets, transmitted data, GATT services, and authentication, with Wireshark, nRF Sniffer, bluetoothctl, and Kali Linux.',
       'Guest lecturer at ITRI in 2021, teaching Internet of Vehicles security (CAN/OBD-II, LIN, FlexRay), penetration testing, and reconnaissance.',
     ],
   },
@@ -98,7 +99,8 @@ export const jobs: Job[] = [
     period: 'Jul 2020 - Jul 2022',
     bullets: [
       'Led incident response and digital forensics cases.',
-      'Built BLE mobile apps in Flutter, designed in Figma, for ECG and blood-pressure devices.',
+      'Built a Flutter health-tracking app, designed in Figma, for a hospital project. As a BLE GATT client it scans for and connects to blood-pressure, heart-rate, and ECG devices, reads and writes GATT services and characteristics, subscribes to notifications, and handles pairing and bonding.',
+      'Tested the app-to-device link end to end: disconnect and reconnect, pairing failures, and whether readings synced correctly to the back end.',
     ],
   },
   {
@@ -108,8 +110,8 @@ export const jobs: Job[] = [
     place: 'Taipei, Taiwan',
     period: 'Nov 2020 - Oct 2021',
     bullets: [
-      'Built an IEEE 802.15.4 sensor network in C on the TI CC1312R1 (about 10 nodes, Sub-1 GHz) with a polling design: sleeping nodes wake and ask the coordinator for pending data.',
-      'Drove an RTC and a temperature sensor over I2C and SPI, and measured sleep-mode power consumption with an oscilloscope.',
+      'Built an IEEE 802.15.4 sensor network in C on the TI CC1312R1 MCU with TI 15.4-Stack and TI-RTOS: about 10 Sub-1 GHz nodes under one coordinator, with a polling design in which sleeping nodes wake and ask the coordinator for pending data.',
+      "Drove an RTC and a temperature sensor over I2C and SPI, studied the MCU's low-power and sleep modes, and measured real power consumption with an oscilloscope.",
       'Built a Node.js web control interface on Raspberry Pi for data collection and node management.',
     ],
   },
@@ -273,7 +275,7 @@ export const certification = 'Google Cybersecurity Certificate (2024)';
 export const skills = [
   { group: 'Languages', items: 'C, Python, Go, Node.js, TypeScript' },
   { group: 'Embedded & systems', items: 'Embedded Linux, OpenWrt, U-Boot, device tree, OTA, FreeRTOS (ESP-IDF), ESP32, Modbus TCP, SNMP' },
-  { group: 'Networking', items: 'Layer 2/3 switching (Marvell CPSS, Realtek), STP/RSTP, LACP (802.1AX), LLDP (802.1AB), IEEE 802.1Q VLAN, 802.1ad Q-in-Q, 802.1p QoS, IEEE 802.11, IEEE 802.15.4, WireGuard, MQTT, AMQP, WebSocket, UART, Scapy' },
+  { group: 'Networking', items: 'Layer 2/3 switching (Marvell CPSS, Realtek), STP/RSTP, LACP (802.1AX), LLDP (802.1AB), IEEE 802.1Q VLAN, 802.1ad Q-in-Q, 802.1p QoS, IEEE 802.11, IEEE 802.15.4, BLE (GATT client, nRF Sniffer), WireGuard, MQTT, AMQP, WebSocket, UART, Scapy' },
   { group: 'Cloud & backend', items: 'AWS (IoT Core, S3, IAM, EC2), GCP, Docker, FastAPI, RabbitMQ, Kafka, Redis, MongoDB, GitLab CI' },
   { group: 'Security', items: 'Incident response and digital forensics (Magnet AXIOM, EnCase, FTK, Volatility), post-quantum cryptography, BLE and CAN bus security' },
   { group: 'Tools', items: 'Git, Claude Code, Codex' },
