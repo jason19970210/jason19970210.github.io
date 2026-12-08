@@ -110,7 +110,7 @@ export const jobs: Job[] = [
     place: 'Taipei, Taiwan',
     period: 'Nov 2020 - Oct 2021',
     bullets: [
-      'Built an IEEE 802.15.4 sensor network in C on the TI CC1312R1 MCU with TI 15.4-Stack and TI-RTOS: about 10 Sub-1 GHz nodes under one coordinator, with a polling design in which sleeping nodes wake and ask the coordinator for pending data.',
+      'Built an IEEE 802.15.4 sensor network in C on the TI CC1312R1 MCU with TI 15.4-Stack in frequency-hopping mode (Wi-SUN FAN-based channel hopping) and TI-RTOS: about 10 Sub-1 GHz nodes in a star under one coordinator, with a polling design in which sleeping nodes wake and ask the coordinator for pending data.',
       "Drove an RTC and a temperature sensor over I2C and SPI, studied the MCU's low-power and sleep modes, and measured real power consumption with an oscilloscope.",
       'Built a Node.js web control interface on Raspberry Pi for data collection and node management.',
     ],
