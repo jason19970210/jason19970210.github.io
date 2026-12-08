@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, stack, jobs, projects, aboutIntro, aboutPoints } from '../data/site';
+import { site, stack, jobs, projects, aboutIntro, aboutPoints, decisions } from '../data/site';
 
 const featuredJobs = jobs.slice(0, 3);
 const featuredProjects = projects.slice(0, 3);
@@ -9,7 +9,7 @@ const featuredProjects = projects.slice(0, 3);
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow"><b>Taipei</b> / firmware, OTA, backend, <span class="nb">device-to-cloud</span></p>
+        <p class="eyebrow"><b>Taipei</b> / firmware, OTA, <span class="nb">device-to-cloud</span>, end to end</p>
         <h1>{site.name}</h1>
         <p class="positioning">{site.positioning}</p>
         <p class="intro">{site.intro}</p>
@@ -48,6 +48,15 @@ const featuredProjects = projects.slice(0, 3);
       <div class="about-copy">
         <p class="about-intro">{aboutIntro}</p>
         <ul class="points">{aboutPoints.map((a) => <li><strong>{a.lead}</strong> {a.text}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block about" aria-labelledby="dec-h">
+    <div class="wrap about-grid">
+      <h2 id="dec-h">Decisions I owned</h2>
+      <div class="about-copy">
+        <ul class="points">{decisions.map((d) => <li><strong>{d.lead}</strong> {d.text}</li>)}</ul>
       </div>
     </div>
   </section>

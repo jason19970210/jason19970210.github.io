@@ -3,11 +3,11 @@ export const site = {
   title: 'Jason Hsu | Embedded Software Engineer',
   shortName: 'Jason Hsu',
   description:
-    'Jason (Yi-Cheih) Hsu is an embedded and backend engineer in Taipei who builds firmware, OTA updates, and the cloud services behind networking and IoT devices.',
+    'Jason (Yi-Cheih) Hsu is an embedded software engineer in Taipei who takes networking and IoT device software end to end, from requirements and design to release and operation, across firmware, OTA updates, and cloud services.',
   name: 'Yi-Cheih (Jason) Hsu',
-  positioning: 'Embedded and backend engineer for networking and IoT devices, from bootloader to cloud services.',
+  positioning: 'Embedded software engineer for networking and IoT devices. I own features end to end, from requirements and design to release and operation, and from bootloader to cloud.',
   intro:
-    'At Airgain, I own OTA upgrades for an OpenWrt-based cellular repeater controller and built and operate its FastAPI distribution service. Previously, I built a two-stage U-Boot for Marvell switches. At Morelink, I built one Go codebase for an OpenWrt agent and a GCP service, connected through RabbitMQ with MongoDB-backed REST APIs, and led a team of five building a repeater management platform deployed to six ISPs.',
+    'At Airgain, I own OTA upgrades end to end for a field fleet of dozens of OpenWrt-based cellular repeater controllers, from the design documents to the distribution service I built and operate. At Morelink, I led a team of five that built a repeater management platform from zero for six ISPs, and kept every customer on one shared code base. At Senao, I built a two-stage U-Boot for Marvell switches and automated switch testing.',
   writingIntro:
     'Notes from the bench on networking, embedded Linux, and the bugs I had to understand before I could fix them.',
   email: 'jason19970210@gmail.com',
@@ -43,23 +43,24 @@ export const jobs: Job[] = [
     place: 'Taipei, Taiwan',
     period: 'Apr 2025 - Present',
     bullets: [
-      'Own OTA upgrades end to end for an OpenWrt-based cellular repeater controller, from device tree and U-Boot through sysupgrade, SNMP agent, web GUI, and distribution service.',
-      'Root-caused OTA releases that reported success without flashing to a console=null bootarg. Added SHA-256 checks and a reboot-confirmed run record, and fixed a path-MTU black hole that stalled cellular downloads.',
-      'Built and operate the OTA service in FastAPI over WireGuard with systemd crash-loop protection. Prototyped AWS IoT Core delivery with per-device X.509 certificates, IoT Jobs over HTTPS, and S3 presigned URLs.',
+      'Own OTA upgrades end to end for a field fleet of dozens of OpenWrt-based cellular repeater controllers: requirements and design documents, implementation from device tree and U-Boot through sysupgrade, SNMP agent, web GUI, and distribution service, then release and operation.',
+      'Root-caused OTA releases that reported success without flashing to a console=null bootarg, and redefined success: SHA-256 checks plus a run record that completes only after the device reboots on the new image. Fixed a path-MTU black hole that stalled cellular downloads.',
+      'Built and operate the OTA distribution service in FastAPI over WireGuard with systemd crash-loop protection, on infrastructure defined in CloudFormation. Prototyped AWS IoT Core delivery with per-device X.509 certificates, IoT Jobs over HTTPS, and S3 presigned URLs.',
       'Wrote a Modbus TCP agent in C that exposes a solar charge controller and battery to SNMP and the web GUI, packaged for OpenWrt and tested in CI against a Modbus simulator.',
+      'Wrote the runbooks and architecture guides for firmware build, release, device lifecycle, and OTA design. Work test-first, with Claude Code writing and Codex reviewing each change.',
     ],
   },
   {
-    title: 'Solution Architect (Consultant)',
+    title: 'Solution Architect (Consultant, part time)',
     id: 'morelink',
     company: 'Morelink Technology Corporation',
     place: 'Taipei, Taiwan',
     period: 'Jul 2023 - Mar 2026',
     bullets: [
-      'Architected and led a team of five building a 4G/5G repeater management platform deployed to six ISPs worldwide.',
-      'Built one Go codebase for a MIPS OpenWrt agent and a Dockerized GCP service, linked by AMQP pub/sub on RabbitMQ, with MongoDB-backed REST APIs and Socket.IO feeding Vue.js dashboards.',
-      'Set up GitLab CI for unit tests and cross-compiled MIPS, amd64, and aarch64 builds.',
-      'Implemented a UART protocol for the repeater and non-blocking network I/O, and built reverse SSH tunnels through carrier NAT for remote access required by EU regulations.',
+      'Took a 4G/5G repeater management platform from zero to production for six ISPs as architect and lead of a five-person team: per-customer requirements, architecture, database and interface design, about 75% of the code across the device agent and the cloud, CI/CD, and production operation.',
+      "Kept six customer variants on one shared base: each ISP's styling, configuration, and feature switches are built on top of it, with separate GitLab CI flows for developers, testers, on-premises customers, and non-cloud users, so a fix lands once and reaches every customer.",
+      'Built one Go codebase for a MIPS OpenWrt agent and a Dockerized GCP service, linked by AMQP pub/sub on RabbitMQ, with MongoDB-backed REST APIs and Socket.IO feeding Vue.js dashboards. Agents report their version on connect, the cloud stays compatible with old and new agents, and upgrades roll out over OTA in batches.',
+      "Implemented the repeater's inter-processor UART protocol and non-blocking network I/O, and built reverse SSH tunnels through carrier NAT for remote access required by EU regulations. GitLab CI runs unit tests and cross-compiles MIPS, amd64, and aarch64 builds.",
     ],
   },
   {
@@ -69,10 +70,10 @@ export const jobs: Job[] = [
     place: 'Taipei, Taiwan',
     period: 'Aug 2022 - May 2024',
     bullets: [
-      'Built a two-stage U-Boot for Marvell AC5X-class switches with I2C EEPROM identity, DRAM POST, checksum, magic, and board-name validation, USB/TFTP recovery, and factory tests.',
-      'Integrated a Realtek RTL9313 L3 PoE+ model and the Marvell CPSS SDK into an L2/L3 switch stack. Fixed an ACL DSCP bit-shift bug in the HAL, plus IGMP/MLD snooping and loopback-recovery defects.',
-      'Automated verification in Python with Requests and Scapy, cutting 48-port test time by 83%, from 144 to 24 minutes.',
-      'Taught Python to 30 engineers and mentored two new hires.',
+      'Designed and delivered a two-stage U-Boot for Marvell AC5X-class switches through to factory tests: I2C EEPROM identity, DRAM POST, checksum, magic, and board-name validation, and USB/TFTP recovery.',
+      'Integrated a Realtek RTL9313 L3 PoE+ model and the Marvell CPSS SDK into an L2/L3 switch stack, and designed the validation method for new chipsets on upgraded kernel drivers. Fixed an ACL DSCP bit-shift bug in the HAL, plus IGMP/MLD snooping and loopback-recovery defects.',
+      'Automated switch verification in Python with Pytest, Requests, and Scapy, cutting 48-port test time by 83%, from 144 minutes by hand to 24.',
+      'Expanded routed interfaces from 4 to 16 and static routes to 256, and added IPv6 multi-addressing and IPv4 DoS controls. Taught Python to 30 engineers and mentored two new hires.',
     ],
   },
   {
@@ -82,8 +83,9 @@ export const jobs: Job[] = [
     place: 'Taipei, Taiwan',
     period: 'Jul 2020 - Present',
     bullets: [
-      'Co-founded the company in 2020 and became CTO in May 2024.',
-      'Lead a 10-person team on incident response and digital forensics for ransomware, APT, breach, and insider cases, following ISO/IEC 27037 and 17025.',
+      'Co-founded the company in 2020 and became CTO in May 2024. Full time from Jun 2024 to Mar 2025, part time otherwise.',
+      'Own technical delivery and client negotiation, and lead a 10-person team on incident response and digital forensics (ransomware, APT, breach, and insider cases) for financial, academic, national-transportation, and leading technology clients, following ISO/IEC 27037 and 17025.',
+      'Present forensic reports directly to listed companies and senior government officials.',
       'Guest lecturer at ITRI in 2021, teaching Internet of Vehicles security (CAN/OBD-II, LIN, FlexRay), penetration testing, and reconnaissance.',
     ],
   },
@@ -98,10 +100,21 @@ export const jobs: Job[] = [
       'Built BLE mobile apps in Flutter, designed in Figma, for ECG and blood-pressure devices.',
     ],
   },
+  {
+    title: 'Firmware Engineer Intern',
+    id: 'fitivision',
+    company: 'Fitivision Technology Inc.',
+    place: 'Taipei, Taiwan',
+    period: 'Nov 2020 - Oct 2021',
+    bullets: [
+      'Built an IEEE 802.15.4 sensor network in C on the TI CC1312R1 (about 10 nodes, Sub-1 GHz) with a polling design: sleeping nodes wake and ask the coordinator for pending data.',
+      'Drove an RTC and a temperature sensor over I2C and SPI, and measured sleep-mode power consumption with an oscilloscope.',
+      'Built a Node.js web control interface on Raspberry Pi for data collection and node management.',
+    ],
+  },
 ];
 
-export const earlier =
-  'Firmware Engineer Intern at Fitivision (Nov 2020 - Oct 2021), building an IEEE 802.15.4 IoT system in C on a TI CC1312R kit. Research assistant at Chang Gung University (Jul 2015 - Aug 2020).';
+export const earlier = 'Research assistant at Chang Gung University (Jul 2015 - Aug 2020).';
 
 export type Project = {
   slug: string;
@@ -122,10 +135,26 @@ export const projects: Project[] = [
     highlights: [
       'Rewrote the upstream Rust 802.11 MAC (STA/AP, beacon, auth, assoc) in C, then added multi-client AP, intra-BSS forwarding, and runtime SSID and channel changes.',
       'Replaced boolean TX-slot tracking with a mutex-guarded slot state machine, collision retry with random backoff, and a watchdog that reclaims stuck DMA slots. Fixed wrong TX-error register addresses along the way.',
-      'Built a PTP-style UDP multicast time-sync service and PTP-scheduled channel hopping with PHY-only fast switching. Result: nodes hop channels on a shared schedule and drive synchronized LEDs.',
+      'Built a PTP-style UDP multicast time-sync service and PTP-scheduled channel hopping with PHY-only fast switching. Result: microsecond-level channel-hopping synchronization across 10 nodes (one master, nine peripherals), driving synchronized LEDs.',
     ],
     tags: ['C', 'FreeRTOS', 'ESP-IDF', 'ESP32', 'IEEE 802.11', 'PTP'],
-    linkNote: 'Source code not public',
+    link: {
+      label: 'github.com/esp32-open-mac/esp32-open-mac',
+      href: 'https://github.com/esp32-open-mac/esp32-open-mac',
+      note: 'the upstream project this extends; my changes are not public yet',
+    },
+  },
+  {
+    slug: 'dfa',
+    title: 'dfa: Digital Forensics Anything',
+    summary: 'An MCP server that connects coding agents to forensic tools with a methodology-first workflow. In progress.',
+    highlights: [
+      'Designs the agent-to-tool boundary: analysis tools run read-only against the evidence image, and every tool call is written to a hash-chained chain-of-custody log.',
+      'Memory forensics through Volatility 3. Disk, timeline, and YARA/EVTX providers are planned.',
+      'Evaluation scenarios (cryptominer, reverse shell, fileless injection, web shell, ransomware simulation) are enacted by script inside a controlled Linux VM, so the ground truth is produced automatically.',
+    ],
+    tags: ['TypeScript', 'MCP', 'Volatility 3', 'DFIR'],
+    link: { label: 'github.com/jason19970210/dfa', href: 'https://github.com/jason19970210/dfa' },
   },
   {
     slug: 'vfcs',
@@ -145,15 +174,25 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'agent-office',
+    title: 'AI agent office',
+    summary:
+      'A multi-agent engineering workflow built with Claude Code. I designed the architecture, split it into departments, and defined responsibilities, hand-offs, deliverables, and acceptance criteria.',
+    highlights: ['27 Claude Code subagent roles, a ticket template and ledger, approval tiers, retrospectives, and a usage budget check.'],
+    tags: ['Claude Code', 'multi-agent', 'process design'],
+    linkNote: 'Private',
+  },
+  {
     slug: 'ilivenet',
     title: 'ilivenet (startup, 2019)',
     summary: 'A search platform for live streams across YouTube, Twitch and Facebook. It reached 10,000 monthly active users within its first month.',
     highlights: [
-      'Led an 8-person team and designed the full architecture: crawlers, a Flask API in front of Elasticsearch, MongoDB, and a Node.js frontend on GCP, with crawl jobs scheduled across distributed IoT devices.',
+      'Led an 8-person team and designed the full architecture: crawlers, a Flask API in front of Elasticsearch, MongoDB, and a Node.js frontend on GCP.',
+      'Led a 3-person team building the distributed crawler system in Go on a Raspberry Pi fleet: a task server monitored resource usage across the fleet and dispatched crawl tasks to each Pi according to its load.',
       'Elasticsearch cluster of five nodes plus a master node, with field-boosted relevance (tag and host above title), language detection, and phrase matching with slop for Chinese queries.',
       "Background jobs removed offline streams by comparing each stream's thumbnail with the platform's offline image.",
     ],
-    tags: ['Python', 'Flask', 'Elasticsearch', 'MongoDB', 'Node.js', 'GCP'],
+    tags: ['Go', 'Python', 'Raspberry Pi', 'Flask', 'Elasticsearch', 'MongoDB', 'GCP'],
     linkNote: 'Not public',
   },
   {
@@ -258,14 +297,37 @@ export const patents = [
   { href: 'https://patents.google.com/patent/TWI777910B/en', id: 'TW I777910', title: 'A Wheelchair with the Function of a Walker', year: '' },
 ];
 
-export const aboutIntro = 'My university work focused on backend and IoT systems. I moved into embedded firmware in 2020.';
+export const aboutIntro =
+  'My university work focused on backend and IoT systems. I moved into embedded firmware in 2020, and since then I have taken device features from requirements to production.';
 
 export const aboutPoints = [
+  { lead: 'End to end:', text: 'requirements, design documents, implementation, release, and operation, for OTA at Airgain and for a six-ISP platform at Morelink.' },
   { lead: 'Bootloader to cloud:', text: 'U-Boot, device trees, OpenWrt, OTA pipelines, and the services that keep devices in the field up to date.' },
-  { lead: 'Backend experience:', text: 'I developed a chatbot back end and designed its database architecture, and built a distributed crawler using Redis on Raspberry Pi. For ilivenet, I led an eight-person team and designed the architecture. The platform used a Flask API and Elasticsearch and reached 10,000 monthly active users within a month.' },
+  { lead: 'Backend experience:', text: 'For ilivenet, I led an eight-person team and designed the architecture, and led three people building a Go crawler system on a Raspberry Pi fleet with load-based task dispatch. The platform used a Flask API and Elasticsearch and reached 10,000 monthly active users within a month.' },
   { lead: 'Hard bugs on real hardware:', text: 'from OTA releases that reported success without flashing to a path-MTU black hole on cellular links.' },
   { lead: 'Security background:', text: 'M.S. thesis on post-quantum cryptography for vehicle forensics; co-founder and CTO of a digital forensics consultancy.' },
   { lead: 'Teaching:', text: 'taught Python to 30 engineers at Senao and lectured on vehicle network security at ITRI.' },
+];
+
+export const decisions = [
+  {
+    lead: 'What counts as a successful update.',
+    text: 'OTA releases at Airgain reported success without flashing. I traced it to a console=null bootarg and changed the definition of success: SHA-256 checks, and a run record that completes only after the device reboots on the new image.',
+  },
+  {
+    lead: 'One code base for six customers.',
+    text: 'At Morelink each ISP wanted its own styling, configuration, and features. Instead of a branch per customer, customer changes sit on one shared base and CI builds every variant, so a fix lands once and reaches everyone.',
+  },
+  {
+    lead: 'Old and new devices at the same time.',
+    text: 'Field devices cannot all upgrade at once. Agents report their version on connect, the cloud stays compatible with old and new agents, and upgrades roll out over OTA in batches.',
+  },
+];
+
+export const openSource = [
+  { label: 'go-gitea/gitea', href: 'https://github.com/go-gitea/gitea', text: 'SSH key command hints for PowerShell and CMD (2025)' },
+  { label: 'abiosoft/colima', href: 'https://github.com/abiosoft/colima', text: 'default Kubernetes version and handling of an empty value in the YAML; profile path info (2025)' },
+  { label: 'browser-use, state-spaces/mamba, Python-Cool-Concepts', href: 'https://github.com/jason19970210', text: 'small documentation and encoding fixes' },
 ];
 
 export const mediumPosts = [

@@ -1,14 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectItem from '../components/ProjectItem.astro';
-import { projects } from '../data/site';
+import { projects, openSource } from '../data/site';
 ---
-<Base title="Projects" description="Projects by Jason Hsu: an ESP32 Wi-Fi MAC in C, a post-quantum vehicle forensics system, a Temi robot service, and smaller tools.">
+<Base title="Projects" description="Projects by Jason Hsu: an ESP32 Wi-Fi MAC in C, an MCP server for digital forensics, a post-quantum vehicle forensics system, a distributed crawler on a Raspberry Pi fleet, and open-source contributions.">
   <div class="page-head"><div class="wrap">
     <p class="eyebrow">Projects</p>
     <h1>Things I have built</h1>
   </div></div>
   <div class="page-body"><div class="wrap">
     {projects.map((p) => <ProjectItem project={p} />)}
+    <h2 class="subhead" id="open-source">Open-source contributions</h2>
+    <p class="muted">Merged pull requests.</p>
+    <ul class="plain">{openSource.map((o) => <li><a href={o.href} rel="noopener">{o.label}</a>: {o.text}</li>)}</ul>
   </div></div>
 </Base>
