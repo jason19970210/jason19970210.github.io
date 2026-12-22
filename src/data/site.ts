@@ -1,13 +1,13 @@
 export const site = {
   url: 'https://jason19970210.github.io',
-  title: 'Jason Hsu | Embedded Software Engineer',
+  title: 'Jason Hsu | Embedded Linux & Firmware Engineer',
   shortName: 'Jason Hsu',
   description:
-    'Jason (Yi-Cheih) Hsu is an embedded software engineer in Taipei who takes networking and IoT device software end to end, from requirements and design to release and operation, across firmware, OTA updates, and cloud services.',
+    'Jason (Yi-Cheih) Hsu is an embedded Linux and firmware engineer in Taipei who takes networking and IoT device software end to end, from requirements and design to release and operation, across firmware, OTA updates, and cloud services.',
   name: 'Yi-Cheih (Jason) Hsu',
-  positioning: 'Embedded software engineer for networking and IoT devices. I own features end to end, from requirements and design to release and operation, and from bootloader to cloud.',
+  positioning: 'Embedded Linux and firmware engineer for networking and IoT devices. I own features end to end, from requirements and design to release and operation, and from bootloader to cloud.',
   intro:
-    'At Airgain, I own OTA upgrades end to end for a field fleet of dozens of OpenWrt-based cellular repeater controllers, from the design documents to the distribution service I built and operate. At Morelink, I led a team of five that built a repeater management platform from zero for six ISPs, and kept every customer on one shared code base. At Senao, I built a two-stage U-Boot for Marvell switches and automated switch testing.',
+    'At Airgain, I own OTA upgrades end to end for a field fleet of dozens of OpenWrt-based cellular repeater controllers, from the design documents to the distribution service I built and operate. At Morelink, I led a team of five that built a repeater management platform from zero for six ISPs, and kept every customer on one shared code base. At Senao, I built a two-stage U-Boot for Marvell switches and automated switch testing. I also co-founded Skynet, where I lead a 10-person incident response and digital forensics team.',
   writingIntro:
     'Notes from the bench on networking, embedded Linux, and the bugs I had to understand before I could fix them.',
   email: 'jason19970210@gmail.com',
@@ -74,6 +74,7 @@ export const jobs: Job[] = [
       'Integrated a Realtek RTL9313 L3 PoE+ model and the Marvell CPSS SDK into an L2/L3 switch stack, and designed the validation method for new chipsets on upgraded kernel drivers. Fixed an ACL DSCP bit-shift bug in the HAL, plus IGMP/MLD snooping and loopback-recovery defects.',
       'Implemented and tested IEEE 802.1 protocols in the switch stack: STP/RSTP, LACP (802.1AX), and LLDP (802.1AB). Also worked with 802.1Q VLANs (port-based, tagged, PVID handling), Private VLAN, Q-in-Q (802.1ad), and 802.1p (PCP) QoS classification alongside DSCP and ACLs, with SP, WRR, and WFQ/DRR queue scheduling.',
       'Automated switch verification in Python with Pytest, Requests, and Scapy, cutting 48-port test time by 83%, from 144 minutes by hand to 24.',
+      "Implemented OSPFv2/v3, RIP/RIPng, and BGP, with interop testing against other vendors' switches.",
       'Expanded routed interfaces from 4 to 16 and static routes to 256, and added IPv6 multi-addressing and IPv4 DoS controls. Taught Python to 30 engineers and mentored two new hires.',
     ],
   },
@@ -150,11 +151,11 @@ export const projects: Project[] = [
   {
     slug: 'dfa',
     title: 'dfa: Digital Forensics Anything',
-    summary: 'An MCP server that connects coding agents to forensic tools with a methodology-first workflow. In progress.',
+    summary: 'An MCP server that lets a coding agent run memory forensics without modifying the evidence. Early release (v0.1.0), memory images only.',
     highlights: [
-      'Designs the agent-to-tool boundary: analysis tools run read-only against the evidence image, and every tool call is written to a hash-chained chain-of-custody log.',
-      'Memory forensics through Volatility 3. Disk, timeline, and YARA/EVTX providers are planned.',
-      'Evaluation scenarios (cryptominer, reverse shell, fileless injection, web shell, ransomware simulation) are enacted by script inside a controlled Linux VM, so the ground truth is produced automatically.',
+      'Designed the agent-to-tool boundary: an allow-list of 26 Volatility 3 plugins (9 Windows, 17 Linux) with a timeout, an output cap, and no shell. Analysis tools never modify the image.',
+      'Each successful analysis is appended to a hash-chained custody log that can be verified, and the log and findings render as a self-contained HTML report. Text recovered from the image is marked as untrusted, so the agent is told not to follow instructions hidden in it.',
+      'Planned next: evaluation scenarios with scripted ground truth, and disk, timeline, and YARA/EVTX providers.',
     ],
     tags: ['TypeScript', 'MCP', 'Volatility 3', 'DFIR'],
     link: { label: 'github.com/jason19970210/dfa', href: 'https://github.com/jason19970210/dfa' },
@@ -275,7 +276,7 @@ export const certification = 'Google Cybersecurity Certificate (2024)';
 export const skills = [
   { group: 'Languages', items: 'C, Python, Go, Node.js, TypeScript' },
   { group: 'Embedded & systems', items: 'Embedded Linux, OpenWrt, U-Boot, device tree, OTA, FreeRTOS (ESP-IDF), ESP32, Modbus TCP, SNMP' },
-  { group: 'Networking', items: 'Layer 2/3 switching (Marvell CPSS, Realtek), STP/RSTP, LACP (802.1AX), LLDP (802.1AB), IEEE 802.1Q VLAN, 802.1ad Q-in-Q, 802.1p QoS, IEEE 802.11, IEEE 802.15.4, BLE (GATT client, nRF Sniffer), WireGuard, MQTT, AMQP, WebSocket, UART, Scapy' },
+  { group: 'Networking', items: 'Layer 2/3 switching (Marvell CPSS, Realtek), STP/RSTP, LACP (802.1AX), LLDP (802.1AB), OSPFv2/v3, RIP/RIPng, BGP, IPv6, IEEE 802.1Q VLAN, 802.1ad Q-in-Q, 802.1p QoS, IEEE 802.11, IEEE 802.15.4, BLE (GATT client, nRF Sniffer), WireGuard, MQTT, AMQP, WebSocket, UART, Scapy' },
   { group: 'Cloud & backend', items: 'AWS (IoT Core, S3, IAM, EC2), GCP, Docker, FastAPI, RabbitMQ, Kafka, Redis, MongoDB, GitLab CI' },
   { group: 'Security', items: 'Incident response and digital forensics (Magnet AXIOM, EnCase, FTK, Volatility), post-quantum cryptography, BLE and CAN bus security' },
   { group: 'Tools', items: 'Git, Claude Code, Codex' },
@@ -297,7 +298,7 @@ export const thesis = {
 export const patents = [
   { href: 'https://patents.google.com/patent/TWI814478B/en', id: 'TW I814478', title: 'Event Recording System and Vehicle-Mounted Event Recording Device', year: '2023' },
   { href: 'https://patents.google.com/patent/TWI836508B/en', id: 'TW I836508', title: 'Vehicle Event Handling Method', year: '2024' },
-  { href: 'https://patents.google.com/patent/TWI777910B/en', id: 'TW I777910', title: 'A Wheelchair with the Function of a Walker', year: '' },
+  { href: 'https://patents.google.com/patent/TWI777910B/en', id: 'TW I777910', title: 'A Wheelchair with the Function of a Walker', year: '2022' },
 ];
 
 export const aboutIntro =
@@ -346,7 +347,7 @@ export const mediumPosts = [
 export const community = [
   'AWS Community Day Taiwan, 2022-2026',
   'PyCon APAC, 2019-2025',
-  'Women Who Code: Python mentor, 2021',
+  'Women Who Code: Python mentor, 2018-2024',
   'Women In Tech',
   'GDSC National Central University, 2021',
   'NCtfU CTF',
